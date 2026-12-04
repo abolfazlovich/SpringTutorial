@@ -1,4 +1,4 @@
-package ir.maktabsharif.service;
+package ir.maktabsharif.service.appuser;
 
 import ir.maktabsharif.model.AppUser;
 import ir.maktabsharif.repository.AppUserRepository;

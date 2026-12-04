@@ -1,4 +1,9 @@
 package ir.maktabsharif.repository;
 
-public interface DocumentRepository {
+import ir.maktabsharif.model.Document;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface DocumentRepository
+        extends JpaRepository<Document, Long> {
 }
+

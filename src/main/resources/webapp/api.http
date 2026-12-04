@@ -3,3 +3,48 @@ GET https://examples.http-client.intellij.net/get
     ?generated-in=IntelliJ IDEA
 
 ###
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "username": "hasan",
+  "password": "123",
+  "role": "ADMIN"
+}
+###
+GET http://localhost:8080/users/1
+Content-Type: application/json
+Authorization: Basic YWxpOjEyMw==
+###
+DELETE http://localhost:8080/users/1
+Content-Type: application/json
+Authorization: Basic aGFzYW46MTIz
+###
+GET http://localhost:8080/users/roles
+Content-Type: application/json
+Authorization: Basic aGFzYW46MTIz
+
+###
+POST http://localhost:8080/documents
+Content-Type: application/json
+Authorization: Basic aGFzYW46MTIz
+
+[
+  {
+    "title": "گزارش مالی فصل بهار",
+    "ownerUsername": "hasan"
+  },
+  {
+    "title": "قرارداد پیمانکاری",
+    "ownerUsername": "ali"
+  },
+  {
+    "title": "یادداشت‌های شخصی",
+    "ownerUsername": "hasan"
+  }
+]
+
+###
+DELETE http://localhost:8080/documents
+Content-Type: application/json
+Authorization: Basic cmV6YToxMjM=

@@ -1,7 +1,8 @@
-package ir.maktabsharif.service;
+package ir.maktabsharif.service.appuser;
 
 import ir.maktabsharif.model.AppUser;
 import ir.maktabsharif.repository.AppUserRepository;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.security.access.prepost.PostAuthorize;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -31,9 +32,15 @@ public class AppUserService {
                         new EntityNotFoundException("User not found"));
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize( "hasRole('ADMIN') or " +
+            "#username == authentication.name")
     public void deleteUser(Long id) {
         userRepository.deleteById(id);
+    }
+
+    @RolesAllowed({"ADMIN", "MANAGER"})
+    public String generateReport() {
+        return "rolesAllowed checked";
     }
 }
 
